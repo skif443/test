@@ -1,0 +1,8 @@
+---
+- name: Test SSH port
+  hosts: all
+  gather_facts: yes
+  tasks:
+    - name: show connection info
+      debug:
+        msg: "Connected to {{ inventory_hostname }} via {{ ansible_port | default(22) }}"
